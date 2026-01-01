@@ -1,0 +1,67 @@
+{
+  "name": "log-my-work",
+  "displayName": "Log my Work",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:log-my-work.connect",
+    "onCommand:log-my-work.startTimer",
+    "onCommand:log-my-work.stopTimer",
+    "onCommand:log-my-work.enterEndTime",
+    "onCommand:log-my-work.syncNow",
+    "onCommand:log-my-work.showQueue"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "log-my-work.connect",
+        "title": "Log My Work: Connect Jira"
+      },
+      {
+        "command": "log-my-work.startTimer",
+        "title": "Log My Work: Start Timer"
+      },
+      {
+        "command": "log-my-work.stopTimer",
+        "title": "Log My Work: Stop Timer"
+      },
+      {
+        "command": "log-my-work.enterEndTime",
+        "title": "Log My Work: Enter End Time"
+      },
+      {
+        "command": "log-my-work.syncNow",
+        "title": "Log My Work: Sync Now"
+      },
+      {
+        "command": "log-my-work.showQueue",
+        "title": "Log My Work: Show Offline Queue"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.107.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.48.1",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}

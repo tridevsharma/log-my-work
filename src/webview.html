@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}' https://cdn.tailwindcss.com;">
+	<title>Log My Work</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style nonce="${nonce}">
+		${styles}
+	</style>
+</head>
+<body class="bg-vscode-bg text-vscode-fg">
+	<div class="min-h-screen p-4 max-w-md mx-auto">
+		<!-- Header -->
+		<div class="mb-6">
+			<h1 class="text-2xl font-bold text-vscode-fg">⏱️ Log My Work</h1>
+			<p class="text-sm text-vscode-secondary mt-1">Track and log Jira work directly from VS Code</p>
+		</div>
+
+		<!-- Connection Status -->
+		<div id="connectionStatus" class="mb-4 p-3 rounded-lg bg-vscode-input-bg border border-vscode-border text-sm">
+			<span id="connectedBadge" class="hidden">✓ Connected to Jira</span>
+			<span id="notConnectedBadge">⚠️ Not connected</span>
+		</div>
+
+		<!-- Connect Section -->
+		<div class="mb-6 p-4 rounded-lg bg-vscode-panel-bg border border-vscode-border">
+			<h2 class="text-base font-semibold text-vscode-fg mb-3">Jira Settings</h2>
+			<div class="space-y-2">
+				<input id="site" type="text" class="input-field" placeholder="Jira Site (https://domain.atlassian.net)" />
+				<input id="email" type="text" class="input-field" placeholder="Email" />
+				<input id="token" type="password" class="input-field" placeholder="API Token" />
+				<button id="connectBtn" class="w-full btn btn-primary mt-2">Connect</button>
+			</div>
+		</div>
+
+		<!-- Active Timer Section -->
+		<div id="timerSection" class="mb-6 p-4 rounded-lg bg-vscode-panel-bg border border-vscode-border">
+			<h2 class="text-base font-semibold text-vscode-fg mb-3">Active Timer</h2>
+			<div id="noTimer" class="text-sm text-vscode-secondary text-center py-4">No active timer</div>
+			<div id="timerDisplay" class="hidden space-y-3">
+				<div class="text-center p-3 bg-vscode-input-bg rounded border-l-4 border-blue-500">
+					<div class="text-sm text-vscode-secondary">Issue</div>
+					<div id="timerIssue" class="text-lg font-bold text-vscode-fg"></div>
+				</div>
+				<div class="text-center p-3 bg-vscode-input-bg rounded">
+					<div class="text-sm text-vscode-secondary">Elapsed Time</div>
+					<div id="timerElapsed" class="text-2xl font-bold text-vscode-fg font-mono"></div>
+				</div>
+				<div class="space-y-2">
+					<input id="stopComment" type="text" class="input-field" placeholder="Comment (optional)" />
+					<button id="stopBtn" class="w-full btn btn-secondary">Stop & Log</button>
+				</div>
+			</div>
+			<div id="startTimerForm" class="space-y-2">
+				<input id="startIssue" type="text" class="input-field" placeholder="Issue key (e.g. PROJ-123)" />
+				<button id="startBtn" class="w-full btn btn-primary">Start Timer</button>
+			</div>
+		</div>
+
+		<!-- Manual Entry Section -->
+		<div class="mb-6 p-4 rounded-lg bg-vscode-panel-bg border border-vscode-border">
+			<h2 class="text-base font-semibold text-vscode-fg mb-3">Manual Entry</h2>
+			<div class="space-y-2">
+				<input id="endIssue" type="text" class="input-field" placeholder="Issue key" />
+				<input id="endStart" type="datetime-local" class="input-field" placeholder="Start time" />
+				<input id="endEnd" type="datetime-local" class="input-field" placeholder="End time" />
+				<input id="endComment" type="text" class="input-field" placeholder="Comment (optional)" />
+				<button id="enterBtn" class="w-full btn btn-primary">Log Time</button>
+			</div>
+		</div>
+
+		<!-- Queue Section -->
+		<div class="mb-6 p-4 rounded-lg bg-vscode-panel-bg border border-vscode-border">
+			<h2 class="text-base font-semibold text-vscode-fg mb-3">Offline Queue</h2>
+			<div id="queueEmpty" class="text-sm text-vscode-secondary text-center py-4">Queue is empty</div>
+			<div id="queueList" class="hidden space-y-2 mb-3">
+				<!-- Queue items populated by JS -->
+			</div>
+			<div class="flex gap-2">
+				<button id="syncBtn" class="flex-1 btn btn-accent">Sync Now</button>
+				<button id="showQueueBtn" class="flex-1 btn btn-secondary">View Details</button>
+			</div>
+		</div>
+
+		<!-- State Debug Area -->
+		<div class="mt-6 p-3 rounded-lg bg-vscode-input-bg border border-vscode-border">
+			<h3 class="text-xs font-semibold text-vscode-secondary mb-2 uppercase">Status</h3>
+			<pre id="stateArea" class="text-xs text-vscode-secondary max-h-40 overflow-auto font-mono"></pre>
+		</div>
+	</div>
+
+	<script nonce="${nonce}">
+		${script}
+	</script>
+</body>
+</html>
